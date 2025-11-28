@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIVE & GET - Connect, Donate, Transform</title>
+    <style>
+        /* CSS for the Website Design */
+        :root {
+            --primary-color: #28a745; /* Green for giving/growth */
+            --secondary-color: #007bff; /* Blue for action/connection */
+            --background-light: #f8f9fa;
+            --text-dark: #343a40;
+            --text-light: #ffffff;
+            --font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--text-light);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section - Using the HERO_BACKGROUND.jpg link --- */
+        .hero {
+            /* Image: HERO_BACKGROUND.jpg */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.postimg.cc/75gCtZDR/HERO-BACKGROUND.jpg') center/cover no-repeat;
+            color: var(--text-light);
+            padding: 150px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* --- How It Works Section --- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+        }
+
+        .how-it-works {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            flex-basis: 33%;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: var(--text-light);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 5px solid var(--primary-color);
+        }
+        
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .step img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        /* --- Featured Section --- */
+        .featured-donations {
+            background-color: var(--background-light);
+            padding: 40px 0;
+        }
+
+        .featured-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--text-light);
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-item:nth-child(even) {
+            flex-direction: row-reverse; /* Alternate image and text placement */
+        }
+
+        .featured-item img {
+            width: 45%;
+            height: 350px; 
+            object-fit: cover;
+            /* Styling for image corners based on flex direction */
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .featured-item:nth-child(even) img {
+             border-radius: 0 8px 8px 0;
+        }
+
+
+        .featured-content {
+            padding: 40px;
+            width: 55%;
+        }
+
+        .featured-content h3 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .how-it-works {
+                flex-direction: column;
+            }
+
+            .step {
+                flex-basis: 100%;
+                margin-bottom: 20px;
+            }
+
+            .featured-item, .featured-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .featured-item img, .featured-item:nth-child(even) img, .featured-content {
+                width: 100%;
+                border-radius: 8px 8px 0 0;
+            }
+            
+            .featured-item:nth-child(even) img {
+                border-radius: 8px 8px 0 0; /* Reset border radius for mobile */
+            }
+
+            .featured-item img {
+                height: 250px;
+            }
+            .featured-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">GIVE & GET 🤝</a>
+            <nav class="nav-links">
+                <a href="#how">How It Works</a>
+                <a href="#donations">Browse Needs</a>
+                <a href="#about">About Us</a>
+                <a href="#" class="cta-button">Donate Item</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Your Unused Items, Their New Beginning.</h1>
+            <p>Directly connect with local charities and neighbors in need to maximize your impact.</p>
+            <a href="#" class="cta-button">Start Donating Today</a>
+        </div>
+    </section>
+
+    <section class="how-it-works-section" id="how">
+        <div class="container">
+            <h2 class="section-title">✨ Simple Steps to Sustainable Giving</h2>
+            <div class="how-it-works">
+                
+                <div class="step">
+                    <img src="https://i.postimg.cc/hX9JZtgL/360-F-103748444-v-Y2FIb-Rx86d969BLEMb-CQ610Pkx6m3OX.jpg" alt="Person listing item online">
+                    <h3>1. List Your Item</h3>
+                    <p>Take a photo, list the condition, and post the item you wish to donate in minutes.</p>
+                </div>
+                
+                <div class="step">
+                    <img src="https://i.postimg.cc/jDzW3SKZ/Get-Connected-image.avif" alt="Connecting people">
+                    <h3>2. Get Connected</h3>
+                    <p>Our intelligent system matches your donation with a verified local need instantly.</p>
+                </div>
+                
+                <div class="step">
+                    <img src="https://i.postimg.cc/4KzDqjFV/Chat-GPT-Image-Nov-28-2025-10-40-50-AM.png" alt="Person arranging pickup">
+                    <h3>3. Arrange Transfer</h3>
+                    <p>Coordinate a convenient, safe pickup or drop-off time directly with the recipient.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-donations" id="donations">
+        <div class="container">
+            <h2 class="section-title">❤️ Items Making an Impact Today</h2>
+            
+            <div class="featured-item">
+                <img src="https://i.postimg.cc/hX9JZtgr/Emergency-Boxed-Supplies-Needed.jpg" alt="Boxed supplies">
+                <div class="featured-content">
+                    <h3>Urgent Need: Emergency Boxed Supplies</h3>
+                    <p>A local shelter is running low on essential items for new arrivals, including non-perishables and personal hygiene kits. Your contribution can provide immediate relief.</p>
+                    <a href="#" class="cta-button">Fulfill This Need</a>
+                </div>
+            </div>
+
+            <div class="featured-item">
+                <img src="https://i.postimg.cc/Bj8sYY0r/Gemini-Generated-Image-teddw8teddw8tedd.png" alt="Gently Used Clothes on display">
+                <div class="featured-content">
+                    <h3>Gently Used Professional Attire Drive</h3>
+                    <p>Help job-seekers build confidence! We are collecting high-quality, professional clothing (suits, dresses, shirts) for upcoming interview workshops.</p>
+                    <a href="#" class="cta-button">View Inventory Need</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 GIVE & GET. Connecting communities, one item at a time.</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Us</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Prevent default anchor click behavior
+                e.preventDefault();
+
+                // Smooth scroll to the target section
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        console.log("GIVE & GET platform script loaded successfully!");
+    </script>
+
+</body>
+</html>
